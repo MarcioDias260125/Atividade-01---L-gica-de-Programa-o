@@ -8,7 +8,7 @@
 }
 
 form{
-    background-color: rgb(230, 255, 255);
+    background-color: rgb(255, 255, 255);
     padding: 20px;
     margin: 10px 0px;
     width: 400px;
@@ -24,7 +24,7 @@ label, input{
 #resultado{
     width: 400px;
     height: 250px;
-    background-color: rgb(255, 250, 244);
+    background-color: rgb(255, 255, 255);
     padding: 20px;
     display: flex;
     align-items: center;
