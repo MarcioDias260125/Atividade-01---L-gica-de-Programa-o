@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Combustível</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Calculadora de Viagem</h2>
+        
+        <form id="formulario">
+            <div class="campo">
+                <label for="distancia">Distância a percorrer (km):</label>
+                <input type="number" id="distancia" name="distancia" step="0.01" required>
+            </div>
+
+            <div class="campo">
+                <label for="consumo">Consumo médio do veículo (km/l):</label>
+                <input type="number" id="consumo" name="consumo" step="0.01" required>
+            </div>
+
+            <div class="campo">
+                <label for="preco">Preço do litro do combustível (R$):</label>
+                <input type="number" id="preco" name="preco" step="0.01" required>
+            </div>
+
+            <button type="submit">Calcular Gasto</button>
+        </form>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script src="js/scripts_questao03.js"></script>
+</body>
+</html>
