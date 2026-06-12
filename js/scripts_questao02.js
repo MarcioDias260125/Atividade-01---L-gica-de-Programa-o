@@ -1,21 +1,23 @@
-// PEGANDO ELEMENTOS DO DOM
-const formDados = document.querySelector('#formulario');
-const divResultado = document.querySelector('#resultado');
+function calcularTinta() {
+    // 1. Captura os valores digitados nos inputs
+    const largura = parseFloat(document.getElementById('largura').value);
+    const altura = parseFloat(document.getElementById('altura').value);
+    const divResultado = document.getElementById('resultado');
 
-// CAPTURANDO O EVENTO DE SUBMIT
-formDados. addEventListener('submit',(evt) => {
-    evt.preventDefault();
+    // 2. Validação simples para evitar campos vazios ou negativos
+    if (isNaN(largura) || isNaN(altura) || largura <= 0 || altura <= 0) {
+        divResultado.innerHTML = "<span style='color: red;'>Por favor, insira valores válidos e maiores que zero.</span>";
+        return;
+    }
 
-    const form_num = new FormData(formDados);
+    // 3. Aplicação das fórmulas matemáticas
+    const area = largura * altura;
+    const rendimentoPorLitro = 2; // Cada litro pinta 2 metros quadrados
+    const tintaNecessaria = area / rendimentoPorLitro;
 
-    let num1 = parseFloat(form_num.get('num1'));
-    let num2 = parseFloat(form_num.get('num2'));
-    let num3 = parseFloat(form_num.get('num3'));
-
-    console.log(num1, num2, num3);
-
-    // Cálculo da média simplificado
-    let media = (num1 + num2 + num3) / 3;
-
-    divResultado.innerHTML = `A média dos números é ${media.toFixed(2)}`;
-});
+    // 4. Mostra o resultado final na tela (formatado com 2 casas decimais)
+    divResultado.innerHTML = `
+        A área total a ser pintada é de: <strong>${area.toFixed(2)} m²</strong>.<br>
+        A quantidade de tinta necessária é de: <strong>${tintaNecessaria.toFixed(2)} litros</strong>.
+    `;
+}
